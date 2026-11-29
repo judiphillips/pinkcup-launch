@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan an on-site Pink Cup by KLYN event. Explore loaded tea and dirty soda packages, estimate pricing, and request a consultation."><title>Events | Pink Cup by KLYN</title><link rel="stylesheet" href="css/styles.css"><script src="js/navigation.js" defer></script>
+
+
 <style>
 .events{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.events h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;margin:.5rem 0}.events h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0 1rem}.events p{color:var(--muted)}.events-intro{max-width:740px;margin:0 auto 3.5rem;text-align:center}.events-intro p{font-size:1.12rem}.events-panel{background:white;border:1px solid #f1dbe5;border-radius:20px;padding:clamp(1.2rem,3vw,2.5rem);margin:2rem 0;box-shadow:0 8px 24px #b84f7a0a}.events-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.events-package{border:1px solid #edcedb;border-radius:16px;padding:1.5rem;background:#fffafc}.events-package h3{margin:.2rem 0 1rem}.events-package ul{padding-left:1.2rem;line-height:1.9}.events-package strong{color:#9d3c67}.events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.events-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}.events-field label{font-weight:700}.events-field input,.events-field select,.events-field textarea{width:100%;padding:.78rem;border:1px solid #cdb7c2;border-radius:9px;background:white;color:var(--text);min-height:46px}.events-field textarea{min-height:110px;resize:vertical}.events-field--wide{grid-column:1/-1}.events-note{font-size:.9rem}.events-calculator-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}.events-calculator-inputs .events-grid{grid-template-columns:1fr}.events-calculator-action{text-align:center;margin-top:1.75rem}.events-calculator-inputs>.events-note{margin-top:1.5rem}.events-calculator-results{background:#fff7fa;border:1px solid #f1dbe5;border-radius:16px;padding:1.25rem}.events-breakdown{margin:0 0 1.5rem}.events-breakdown div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #f0dfe6;padding:.7rem 0}.events-breakdown dt{color:var(--muted)}.events-breakdown dd{margin:0;font-weight:700;text-align:right}.events-breakdown .events-total{font-size:1.45rem;border:0}.events-total dt,.events-total dd{color:#9d3c67;font-weight:800}.events-cta{border:0;cursor:pointer}.events-cta:disabled{opacity:.6;cursor:wait}.events-message{padding:1rem;border-radius:10px;background:#fff0f5;margin-top:1rem}.events-message[hidden]{display:none}.events-policy{border-left:4px solid #d96a96;padding:.4rem 1rem;background:#fff7fa;margin-top:1.25rem}.events-section-heading{margin-bottom:1.5rem}.events-section-heading p{margin:.3rem 0}.events-consent{display:flex;align-items:flex-start;gap:.65rem;margin-top:1.5rem}.events-consent input{margin-top:.35rem}.events-actions{margin-top:1.5rem}.events-fieldset{border:0;padding:0;margin:1.8rem 0 0}.events-fieldset legend{font-weight:800;font-size:1.15rem;margin-bottom:1rem}.events-optional{font-weight:400;color:var(--muted);font-size:.9rem}.events-home{display:inline-block;margin-bottom:1rem}@media(max-width:760px){.events-calculator-layout{grid-template-columns:1fr}.events-packages{grid-template-columns:1fr}.events-grid{grid-template-columns:1fr}.events-field--wide{grid-column:auto}.events{padding-top:2rem}.events-panel{margin:1.5rem 0}}
 
@@ -12,6 +14,34 @@
 .events-hero .launch-btn{box-shadow:0 9px 24px rgba(157,60,103,.16)}
 @media(max-width:760px){.events-hero{min-height:clamp(600px,110vw,760px);padding:4.5rem 1.2rem;background-image:url("assets/hero/EventsPinkmas_Mobile.png");background-size:cover;background-position:center}.events-hero__copy{max-width:540px;padding:1rem .6rem}.events-hero h1{font-size:clamp(2.35rem,8.5vw,3.6rem)}.events-hero p{font-size:1rem;max-width:440px}}
 @media(max-width:400px){.events-hero{min-height:660px}.events-hero h1{font-size:2.2rem}.events-hero__copy{padding:.5rem 0}}
+
+@media (max-width: 760px) {
+    .events-hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+        background: #fffafc;
+    }
+
+    .events-hero::before {
+        content: "";
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        background: url("assets/hero/EventsPinkmas_Mobile.png")
+                    center / cover no-repeat;
+    }
+
+    .events-hero__copy {
+        width: 100%;
+        max-width: 640px;
+        padding: 2rem 1.5rem 2.5rem;
+        margin: 0 auto;
+        text-align: center;
+    }
+}
+
 </style></head><body>
 <header class="site-header"><button class="nav__toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><a class="nav__logo" href="index.html">PINK CUP by KLYN</a><a class="nav__signin" href="https://pinkcup.cloveronline.com/menu/all">Order online ↗</a><nav class="nav" id="primary-navigation" aria-label="Main navigation" hidden><ul class="nav__links"><li><a href="index.html#menu">Menu</a></li><li><a href="nutrition.html">What’s in your cup?</a></li><li><a href="events.html" aria-current="page">Events</a></li><li><a href="index.html#visit">Visit us</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="https://pinkcup.cloveronline.com/menu/all">Order online</a></li></ul></nav></header>
 <nav class="quick-nav" aria-label="Quick links"><div class="quick-nav__links"><a class="quick-nav__link" href="index.html#menu">Explore drinks</a><a class="quick-nav__link" href="nutrition.html">What’s in your cup?</a><a class="quick-nav__link" href="events.html" aria-current="page">Events</a><a class="quick-nav__link" href="index.html#visit">Hours &amp; location</a><a class="quick-nav__link" href="index.html#contact">Contact</a></div></nav>
@@ -60,3 +90,4 @@ $("event-guests").addEventListener("input",()=>{$("event-guests").setCustomValid
 const btn=$("submit-event"),msg=$("form-message");btn.disabled=true;btn.textContent="Sending…";msg.hidden=true;try{const res=await fetch(form.action,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});if(!res.ok)throw new Error("Submission failed");form.reset();$("form-estimate").value="";msg.textContent="Thank you! Your consultation request has been sent. Pink Cup will be in touch to discuss your event.";msg.hidden=false;msg.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(err){msg.textContent="We couldn't send your request. Please try again, or contact Pink Cup directly.";msg.hidden=false}finally{btn.disabled=false;btn.textContent="Send Consultation Request"}});
 })();
 </script></body></html>
+
