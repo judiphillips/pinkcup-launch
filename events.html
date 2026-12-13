@@ -93,10 +93,10 @@
 <article class="events-package"><h3>Dirty Soda Bar</h3><ul><li>Choose 3 recipes — <strong>$6 per guest</strong></li><li>Choose 5 recipes — <strong>$8 per guest</strong></li></ul></article>
 </div>
 <div class="package-actions">
-  <button type="button" class="launch-btn launch-btn--outline" id="toggle-estimate" aria-expanded="true" aria-controls="estimate">Hide Calculator ↑</button>
+  <button type="button" class="launch-btn launch-btn--outline" id="toggle-estimate" aria-expanded="false" aria-controls="estimate">Estimate My Cost ↓</button>
   <button type="button" class="launch-btn events-cta" id="request-private">Schedule a Consultation</button>
 </div>
-<section class="events-panel" id="estimate" aria-labelledby="estimate-heading"><span class="eyebrow">PLAN IT OUT</span><h2 id="estimate-heading">Private Event Cost Calculator</h2><p>Try a package and estimated guest count to see an approximate cost.</p><div class="events-calculator-layout"><div class="events-calculator-inputs"><div class="events-grid"><div class="events-field"><label for="calc-guests">Estimated guest count:</label>
+<section class="events-panel" id="estimate" hidden aria-labelledby="estimate-heading"><span class="eyebrow">PLAN IT OUT</span><h2 id="estimate-heading">Private Event Cost Calculator</h2><p>Try a package and estimated guest count to see an approximate cost.</p><div class="events-calculator-layout"><div class="events-calculator-inputs"><div class="events-grid"><div class="events-field"><label for="calc-guests">Estimated guest count:</label>
     <input id="calc-guests" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="5" value="50" autocomplete="off" required></div>
     <div class="events-field"><label for="calc-package">Preferred package:</label><select id="calc-package">
         <option value="combo2">2 Loaded Teas + 2 Dirty Sodas</option>
@@ -195,7 +195,7 @@ function syncService(){
   for(const card of $("services").querySelectorAll("a")){
     card.setAttribute("aria-current",String(card.hash===(concessions?"#concessions":"#private-events")));
   }
-  if(!concessions)showEstimate(true);
+  showEstimate(false);
   for(const field of privateFields){
     field.disabled=field.parentElement.hidden=concessions;
   }
@@ -234,7 +234,6 @@ for(const card of $("services").querySelectorAll("a")){
     event.preventDefault();
     const isPrivate=card.hash==="#private-events";
     chooseService(isPrivate?"private":"concession");
-    if(isPrivate)showEstimate(true);
     if(location.hash)history.replaceState(null,"",location.pathname+location.search);
     $(card.hash.slice(1)).scrollIntoView({behavior:"smooth"});
   });
