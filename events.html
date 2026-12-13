@@ -49,24 +49,56 @@
 .schedule-btn{cursor:pointer;color:#96355e;font:inherit;font-weight:600;background:white;border:1px solid #d96a96;border-radius:1rem;padding:.5rem 1rem;justify-self:start}
 .service-choice{display:flex;flex-wrap:wrap;gap:1rem;accent-color:#b84474}
 .service-choice label{cursor:pointer;padding:.6rem;border-radius:.7rem;background:#fff5fa}
+
+.service-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:3rem}
+.service-links a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(1.25rem,3vw,2rem);border:1px solid #edcedb;border-radius:20px;background:linear-gradient(#fff7fb,white);color:#34202e;text-decoration:none}
+.service-links a:hover,.service-links a:focus-visible{border-color:#b84474;box-shadow:0 8px 22px #b8447417}
+.service-links svg{width:42px;height:42px;stroke:#b84474;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-links h2{font-size:clamp(1.5rem,3vw,2rem);margin:.65rem 0 .4rem}
+.service-links p{max-width:35ch;margin:.4rem auto 1.3rem}
+.service-links .launch-btn{margin-top:auto;background:#ae396c}
+.service-links a:hover .launch-btn{background:#912853}
+.package-actions{display:flex;justify-content:center;gap:1rem;margin:1.6rem 0;flex-wrap:wrap}
+.package-actions button,#request-concessions{font-family:inherit;font-size:1rem;cursor:pointer}
+#estimate[hidden]{display:none}
+.events section{scroll-margin-top:1.5rem}
+@media(max-width:700px){
+ .service-links{grid-template-columns:1fr;gap:1rem;margin-bottom:2rem}
+ .package-actions{flex-direction:column;gap:.75rem}
+ .service-links svg{width:32px;height:32px}
+}
 </style></head><body>
 <header class="site-header"><button class="nav__toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><a class="nav__logo" href="index.html">PINK CUP by KLYN</a><a class="nav__signin" href="https://pinkcup.cloveronline.com/menu/all">Order online ↗</a><nav class="nav" id="primary-navigation" aria-label="Main navigation" hidden><ul class="nav__links"><li><a href="index.html#menu">Menu</a></li><li><a href="nutrition.html">What’s in your cup?</a></li><li><a href="events.html" aria-current="page">Events</a></li><li><a href="index.html#visit">Visit us</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="https://pinkcup.cloveronline.com/menu/all">Order online</a></li></ul></nav></header>
 <nav class="quick-nav" aria-label="Quick links"><div class="quick-nav__links"><a class="quick-nav__link" href="index.html#menu">Explore drinks</a><a class="quick-nav__link" href="nutrition.html">What’s in your cup?</a><a class="quick-nav__link" href="events.html" aria-current="page">Events</a><a class="quick-nav__link" href="index.html#visit">Hours &amp; location</a><a class="quick-nav__link" href="index.html#contact">Contact</a></div></nav>
-<main><section class="events-hero" aria-labelledby="events-hero-title"><div class="events-hero__copy"><span class="eyebrow">PINK CUP ON-SITE EVENTS</span><h1 id="events-hero-title">It's not a party without fun drinks!</h1><p>Bring Pink Cup to your next celebration! From birthdays and showers to workplace events, we'll make every sip a little more fun.</p><a class="launch-btn events-cta" href="#estimate">Plan your event ↘</a></div></section><div class="events">
-<section aria-labelledby="packages-heading"><div class="events-section-heading"><span class="eyebrow">OPTIONS FOR EVERYONE</span><h2 id="packages-heading">On-site event packages</h2><p class="events-note"></p><p>Our on site options include 2 hour beverage service, travel to and from, set up and tear down. Just choose the best service option, pick your favorite drinks and we'll take care of everything.
-Schedule a consultation to receive a personalized quote.
-</p></div><div class="events-packages">
+<main><section class="events-hero" aria-labelledby="events-hero-title"><div class="events-hero__copy"><span class="eyebrow">PINK CUP ON-SITE EVENTS</span><h1 id="events-hero-title">It's not a party without fun drinks!</h1><p>From birthday parties to basketball tournaments, we bring Pink Cup to you. Treat your guests or let them order and pay for their own drinks.</p><a class="launch-btn events-cta" href="#services">Explore event options ↓</a></div></section><div class="events">
+<nav class="service-links" id="services" aria-label="Event services">
+  <a href="#private-events">
+    <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28 10 10l12 12zM8 17l7 7M13 8q4-3 1-6M23 18q3-4 7-2M18 13l6-6M24 3v6M21 6h6"/><circle cx="28" cy="11" r="1"/></svg>
+    <h2>Private Events</h2>
+    <strong>You choose the drinks and treat your guests.</strong>
+    <p>Birthdays, showers, weddings and workplace gatherings</p>
+    <span class="launch-btn">Explore Packages ↓</span>
+  </a>
+  <a href="#concessions">
+    <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 12 7 4h18l4 8H3zm0 0a3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0 3.25 3.25 0 0 0 6.5 0M9.5 12 12 4m4 8V4m6.5 8L20 4M6 16v6m20-6v6M4 22h24v6H4z"/></svg>
+    <h2>On-Site Concessions</h2>
+    <strong>Guests choose and pay for their own drinks.</strong>
+    <p>Sporting events, school functions, festivals and community gatherings</p>
+    <span class="launch-btn">Explore Concessions ↓</span>
+  </a>
+</nav>
+<section id="private-events" aria-labelledby="packages-heading">
+<div class="events-section-heading"><span class="eyebrow">PRIVATE EVENTS</span><h2 id="packages-heading">Private Event Packages</h2>
+<p>Choose a package and pick your favorite drinks. We’ll handle travel, setup, two hours of beverage service and cleanup.</p></div><div class="events-packages">
 <article class="events-package"><h3>Loaded Tea Bar</h3><ul><li>Choose 3 recipes — <strong>$8 per guest</strong></li><li>Choose 5 recipes — <strong>$10 per guest</strong></li></ul></article>
 <article class="events-package"><h3>Combo Tea &amp; Soda Bar</h3><ul><li>2 teas + 2 sodas — <strong>$10 per guest</strong></li><li>3 teas + 3 sodas — <strong>$12 per guest</strong></li></ul></article>
 <article class="events-package"><h3>Dirty Soda Bar</h3><ul><li>Choose 3 recipes — <strong>$6 per guest</strong></li><li>Choose 5 recipes — <strong>$8 per guest</strong></li></ul></article>
-</div></section>
-<section class="events-panel" id="concessions" aria-labelledby="concession-heading">
-<span class="eyebrow">FOR THE WHOLE CROWD</span>
-<h2 id="concession-heading">On-Site Concessions</h2>
-<p>Hosting a basketball tournament, school fundraiser or festival? Pink Cup offers on-site concessions for sporting events, community gatherings and more. Guests choose and pay for their own drinks, so you don’t need to select a private event package.</p>
-<button type="button" class="launch-btn events-cta" id="request-concessions">Request Concessions</button>
-</section>
-<section class="events-panel" id="estimate" aria-labelledby="estimate-heading"><span class="eyebrow">PLAN IT OUT</span><h2 id="estimate-heading">Private Event Cost Calculator</h2><p>Try a package and estimated guest count to see an approximate cost.</p><div class="events-calculator-layout"><div class="events-calculator-inputs"><div class="events-grid"><div class="events-field"><label for="calc-guests">Estimated guest count:</label>
+</div>
+<div class="package-actions">
+  <button type="button" class="launch-btn launch-btn--outline" id="toggle-estimate" aria-expanded="false" aria-controls="estimate">Estimate My Cost ↓</button>
+  <button type="button" class="launch-btn events-cta" id="request-private">Schedule a Consultation</button>
+</div>
+<section class="events-panel" id="estimate" hidden aria-labelledby="estimate-heading"><span class="eyebrow">PLAN IT OUT</span><h2 id="estimate-heading">Private Event Cost Calculator</h2><p>Try a package and estimated guest count to see an approximate cost.</p><div class="events-calculator-layout"><div class="events-calculator-inputs"><div class="events-grid"><div class="events-field"><label for="calc-guests">Estimated guest count:</label>
     <input id="calc-guests" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="5" value="50" autocomplete="off" required></div>
     <div class="events-field"><label for="calc-package">Preferred package:</label><select id="calc-package">
         <option value="combo2">2 Loaded Teas + 2 Dirty Sodas</option>
@@ -77,6 +109,14 @@ Schedule a consultation to receive a personalized quote.
         <option value="soda5">Dirty Sodas — 5 Options</option>
     </select></div>
     <div class="events-field"><label for="calc-hours">Additional hours on site:</label><input id="calc-hours" type="number" min="0" max="12" step="1" value="0"></div></div><p class="events-note"><strong>Planning estimate only.</strong> Final pricing is determined after consultation and may vary based on event location, requirements, applicable taxes and other details. This is not a quote or reservation.</p></div><div class="events-calculator-results"><dl class="events-breakdown"><div><dt>On site service fee</dt><dd>$400.00</dd></div><div><dt>Estimated drinks</dt><dd id="calc-drinks">$400.00</dd></div><div><dt>Additional hours</dt><dd id="calc-extra">$0.00</dd></div><div><dt>Estimated tax (7%)</dt><dd id="calc-tax">$63.00</dd></div><div><dt>Gratuity (20%)</dt><dd id="calc-tip">$180.00</dd></div><div class="events-total"><dt>Estimated total</dt><dd id="calc-total" aria-live="polite">$1,143.00</dd></div></dl><p id="calc-error" role="status" hidden>Please enter a guest count between 1 and 10,000 and additional hours between 0 and 24.</p></div></div><div class="events-calculator-action"><button type="button" id="plan-event" class="launch-btn events-cta">Let's do this!</button></div></section>
+</section>
+<section class="events-panel" id="concessions" aria-labelledby="concession-heading">
+<span class="eyebrow">FOR THE WHOLE CROWD</span>
+<h2 id="concession-heading">On-Site Concessions</h2>
+<p>Bring Pink Cup to your next basketball tournament, school fundraiser or community festival. We’ll serve drinks on site, and guests can order and pay for their favorites. No private event package is needed.</p>
+<p>Planning a series of games or a weekend festival? Include all your dates and times in one request. We’ll be in touch to discuss availability and setup.</p>
+<button type="button" class="launch-btn events-cta" id="request-concessions">Request Concessions</button>
+</section>
 <section class="events-panel" id="consultation" aria-labelledby="consult-heading"><span class="eyebrow">TELL US ABOUT YOUR EVENT</span><h2 id="consult-heading">Schedule a consultation</h2><p>Send us the basics and we'll be in touch to discuss availability, your preferences and a personalized quote. Submitting a consultation request does not reserve your date or obligate you in any way.</p>
 <form id="event-request-form" action="https://formspree.io/f/xqpqpdgy" method="POST">
 <input type="hidden" name="subject" value="On Site Event Request"><input type="hidden" name="_subject" value="On Site Event Request"><input type="hidden" name="estimated_total" id="form-estimate"><input type="hidden" name="estimate_assumptions" value="$400 on site fee + per-guest rate + $100 per additional hour; 7% estimated tax and 20% pre-tax gratuity">
@@ -173,8 +213,25 @@ function chooseService(id){
   if(!$(id).checked){$(id).checked=true;syncService()}
 }
 form.querySelectorAll("[name=service]").forEach(option=>option.onchange=syncService);
-$("request-concessions").onclick=()=>{
-  chooseService("concession");
+const toggle=$("toggle-estimate");
+function showEstimate(open){
+  $("estimate").hidden=!open;
+  toggle.setAttribute("aria-expanded",String(open));
+  toggle.textContent=open?"Hide Calculator ↑":"Estimate My Cost ↓";
+}
+toggle.onclick=()=>showEstimate($("estimate").hidden);
+function checkEstimateLink(){
+  if(location.hash==="#estimate"){
+    showEstimate(true);
+    $("estimate").scrollIntoView();
+  }
+}
+checkEstimateLink();
+window.addEventListener("hashchange",checkEstimateLink);
+$("request-private").onclick=()=>requestService("private");
+$("request-concessions").onclick=()=>requestService("concession");
+function requestService(service){
+  chooseService(service);
   $("consultation").scrollIntoView({behavior:"smooth"});
   $("customer-name").focus({preventScroll:true});
 };
